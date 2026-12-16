@@ -164,6 +164,15 @@ class MetricPipeline:
             runtime_config = self._metric_configs.get(name, {})
             value = metrics_registry.compute(name, data, kwargs=runtime_config)
             if isinstance(value, dict):
+                if not value:
+                    # No perturbation had a value, so the metric gets no column at
+                    # all. Say so: otherwise it just goes missing from the results
+                    # and from the score, and `score` later fails on a column
+                    # mismatch against a baseline that does have it.
+                    logger.warning(
+                        f"Metric '{name}' has no value for any perturbation and "
+                        f"will be absent from the results"
+                    )
                 # Add each perturbation result separately
                 for pert, pert_value in value.items():
                     # if the return value is a dictionary add the sub-metric
