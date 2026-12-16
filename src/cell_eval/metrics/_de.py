@@ -245,18 +245,24 @@ def compute_generic_auc(
         )
     )
 
+    # A perturbation the AUC is undefined on is left out of the result rather than
+    # recorded as NaN. NaN is a float, not a missing value, so it propagates: one
+    # undefined perturbation turns this metric's aggregate mean and std into NaN,
+    # which score_agg_metrics then maps to 0.0. Omitting the key leaves a null in
+    # the pivoted results, which the aggregate already excludes from the mean and
+    # counts in null_count - the same way the other DE metrics report a
+    # perturbation they have no value for.
     results: dict[str, float] = {}
     for pert in data.iter_perturbations():
         pert_data = merged.filter(pl.col(target_col) == pert)
         if pert_data.shape[0] == 0:
-            results[pert] = float("nan")
             continue
 
         labels = pert_data["label"].to_numpy()
         scores = pert_data["nlp"].to_numpy()
 
+        # undefined without both a positive and a negative label to rank
         if not (0 < labels.sum() < len(labels)):
-            results[pert] = float("nan")
             continue
 
         match method:
