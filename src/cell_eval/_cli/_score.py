@@ -1,6 +1,7 @@
 import argparse as ap
-import importlib.metadata
 import logging
+
+from ._const import package_version
 
 logger = logging.getLogger(__name__)
 
@@ -30,9 +31,7 @@ def parse_args_score(parser: ap.ArgumentParser):
     parser.add_argument(
         "--version",
         action="version",
-        version="%(prog)s {version}".format(
-            version=importlib.metadata.version("cell_eval")
-        ),
+        version=f"%(prog)s {package_version()}",
     )
 
 

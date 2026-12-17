@@ -1,5 +1,4 @@
 import argparse as ap
-import importlib.metadata
 import logging
 import os
 import shutil
@@ -14,7 +13,12 @@ import polars as pl
 from scipy.sparse import csr_matrix, issparse
 
 from .._evaluator import _convert_to_normlog
-from ._const import DEFAULT_CELLTYPE_COL, DEFAULT_NTC_NAME, DEFAULT_PERT_COL
+from ._const import (
+    DEFAULT_CELLTYPE_COL,
+    DEFAULT_NTC_NAME,
+    DEFAULT_PERT_COL,
+    package_version,
+)
 
 logger = logging.getLogger(__name__)
 
@@ -105,9 +109,7 @@ def parse_args_prep(parser: ap.ArgumentParser):
     parser.add_argument(
         "--version",
         action="version",
-        version="%(prog)s {version}".format(
-            version=importlib.metadata.version("cell_eval")
-        ),
+        version=f"%(prog)s {package_version()}",
     )
 
 
