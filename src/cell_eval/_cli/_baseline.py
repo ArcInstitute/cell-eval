@@ -1,8 +1,7 @@
 import argparse as ap
-import importlib.metadata
 import logging
 
-from ._const import DEFAULT_COUNTS_COL, DEFAULT_CTRL, DEFAULT_PERT_COL
+from ._const import DEFAULT_COUNTS_COL, DEFAULT_CTRL, DEFAULT_PERT_COL, package_version
 
 logger = logging.getLogger(__name__)
 
@@ -76,9 +75,7 @@ def parse_args_baseline(parser: ap.ArgumentParser):
     parser.add_argument(
         "--version",
         action="version",
-        version="%(prog)s {version}".format(
-            version=importlib.metadata.version("cell_eval")
-        ),
+        version=f"%(prog)s {package_version()}",
     )
 
 
