@@ -26,7 +26,7 @@ metrics_registry = MetricRegistry()
 metrics_registry.register(
     name="pearson_delta",
     metric_type=MetricType.ANNDATA_PAIR,
-    description="Pearson correlation between mean differences from control",
+    description="Pearson correlation of signed mean changes from each side's control",
     best_value=MetricBestValue.ONE,
     func=pearson_delta,
 )
