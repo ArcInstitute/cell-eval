@@ -24,7 +24,11 @@ logger = getLogger(__name__)
 def pearson_delta(
     data: PerturbationAnndataPair, embed_key: str | None = None
 ) -> dict[str, float]:
-    """Compute Pearson correlation between mean differences from control."""
+    """Correlate signed changes across features for each perturbation.
+
+    Subtract the corresponding control mean from each of the predicted and
+    real perturbation means. Reversing a nonconstant change vector gives -1.
+    """
     return _generic_evaluation(
         data,
         pearsonr,
